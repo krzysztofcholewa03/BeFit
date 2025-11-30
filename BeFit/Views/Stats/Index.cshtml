@@ -1,0 +1,36 @@
+﻿@model IEnumerable<BeFit.Models.ExerciseStatsViewModel>
+
+@{
+    ViewData["Title"] = "Statystyki ćwiczeń";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Ćwiczenie</th>
+            <th>Liczba wykonań (ostatnie 4 tyg.)</th>
+            <th>Łączna liczba powtórzeń</th>
+            <th>Średnie obciążenie [kg]</th>
+            <th>Maksymalne obciążenie [kg]</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ExerciseName</td>
+                <td>@item.PerformedCount</td>
+                <td>@item.TotalReps</td>
+                <td>@item.AverageWeight.ToString("0.0")</td>
+                <td>@item.MaxWeight.ToString("0.0")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@if (!Model.Any())
+{
+    <p>Brak danych o ćwiczeniach z ostatnich 4 tygodni.</p>
+}
